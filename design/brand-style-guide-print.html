@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LocalSpotlight Brand Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1A1A2E;
+      background: #FFF9F0;
+      line-height: 1.5;
+      font-size: 11pt;
+    }
+
+    /* Cover */
+    .cover {
+      page-break-after: always;
+      text-align: center;
+      padding-top: 120px;
+    }
+    .cover .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 48pt;
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+    .cover .logo .amber { color: #FF8C00; }
+    .cover h1 {
+      font-size: 28pt;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cover h1 span { color: #FF8C00; }
+    .cover .subtitle {
+      font-size: 14pt;
+      color: #8C7E6E;
+    }
+    .cover .tagline {
+      margin-top: 60px;
+      font-size: 16pt;
+      color: #4A3F35;
+      font-style: italic;
+    }
+
+    /* Sections */
+    .section {
+      page-break-inside: avoid;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 18pt;
+      font-weight: 700;
+      border-bottom: 2px solid #FF8C00;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      color: #1A1A2E;
+    }
+    h3 {
+      font-size: 13pt;
+      font-weight: 600;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      color: #4A3F35;
+    }
+
+    /* Color swatches */
+    .color-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .color-card {
+      width: 140px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #D4C9BC;
+      page-break-inside: avoid;
+    }
+    .color-swatch { height: 70px; }
+    .color-info {
+      background: #fff;
+      padding: 6px 10px;
+    }
+    .color-name { font-weight: 600; font-size: 10pt; }
+    .color-hex { font-family: monospace; color: #8C7E6E; font-size: 9pt; }
+
+    /* Font samples */
+    .font-sample {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #F5F0EB;
+    }
+    .font-label {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8C7E6E;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Voice */
+    .voice-box {
+      background: #fff;
+      border-left: 3px solid #FF8C00;
+      padding: 8px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 8px;
+      font-size: 10pt;
+    }
+    .voice-box.do { border-left-color: #06D6A0; }
+    .voice-box.dont { border-left-color: #EF476F; }
+
+    .badge {
+      display: inline-block;
+      background: #FF8C00;
+      color: #fff;
+      font-size: 9pt;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+    }
+    .specs-table th {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 2px solid #1A1A2E;
+      background: #F5F0EB;
+    }
+    .specs-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #D4C9BC;
+    }
+
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+<!-- Cover Page -->
+<div class="cover">
+  <div class="logo"><span class="amber">Local</span>Spotlight</div>
+  <h1>Brand <span>Style</span> Guide</h1>
+  <p class="subtitle">Discover What's Near You</p>
+  <p class="tagline">"Warm, approachable, local — we make discovery effortless."</p>
+</div>
+
+<!-- Logo -->
+<div class="section">
+  <h2>Logo</h2>
+  <p><strong>Primary:</strong> A stylized spotlight beam intersecting a map pin — clean, minimal, iconic.</p>
+  <p><strong>Wordmark:</strong> "LocalSpotlight" in Poppins SemiBold (or Inter Bold as fallback).</p>
+  <p><strong>Variants:</strong></p>
+  <ul>
+    <li><strong>Full Logo</strong> — Icon + Wordmark (website headers, posters)</li>
+    <li><strong>Icon Only</strong> — Spotlight-pin icon (favicon, app icon, social avatar)</li>
+    <li><strong>Wordmark Only</strong> — "LocalSpotlight" text (small spaces, merchandise)</li>
+  </ul>
+  <p>Logo file: <code>localspotlight-logo.png</code> (1536×1024), Icon: <code>logo-icon-only.png</code> (1024×1024)</p>
+</div>
+
+<!-- Colors -->
+<div class="section page-break">
+  <h2>Color Palette</h2>
+
+  <h3>Primary</h3>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background: #FF8C00;"></div>
+      <div class="color-info"><div class="color-name">Spotlight Amber</div><div class="color-hex">#FF8C00</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #1A1A2E;"></div>
+      <div class="color-info"><div class="color-name">Midnight Navy</div><div class="color-hex">#1A1A2E</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #FFF9F0;"></div>
+      <div class="color-info"><div class="color-name">Warm White</div><div class="color-hex">#FFF9F0</div></div>
+    </div>
+  </div>
+
+  <h3>Secondary</h3>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background: #06D6A0;"></div>
+      <div class="color-info"><div class="color-name">Fresh Mint</div><div class="color-hex">#06D6A0</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #118AB2;"></div>
+      <div class="color-info"><div class="color-name">Sky Blue</div><div class="color-hex">#118AB2</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #EF476F;"></div>
+      <div class="color-info"><div class="color-name">Soft Coral</div><div class="color-hex">#EF476F</div></div>
+    </div>
+  </div>
+
+  <h3>Neutrals</h3>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background: #F5F0EB;"></div>
+      <div class="color-info"><div class="color-name">Warm Gray 100</div><div class="color-hex">#F5F0EB</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #D4C9BC;"></div>
+      <div class="color-info"><div class="color-name">Warm Gray 300</div><div class="color-hex">#D4C9BC</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #8C7E6E;"></div>
+      <div class="color-info"><div class="color-name">Warm Gray 500</div><div class="color-hex">#8C7E6E</div></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background: #4A3F35;"></div>
+      <div class="color-info"><div class="color-name">Warm Gray 700</div><div class="color-hex">#4A3F35</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Typography -->
+<div class="section">
+  <h2>Typography</h2>
+
+  <div class="font-sample">
+    <div class="font-label">Inter — Primary (Web &amp; Print)</div>
+    <p style="font-size: 28pt; font-weight: 700;">Inter Bold 28pt — Headlines</p>
+    <p style="font-size: 18pt; font-weight: 600;">Inter SemiBold 18pt — Subheadings</p>
+    <p style="font-size: 12pt; font-weight: 400;">Inter Regular 12pt — Body text. The quick brown fox jumps over the lazy dog.</p>
+    <p style="font-size: 10pt; font-weight: 400; color: #8C7E6E;">Inter Regular 10pt — Small / muted text.</p>
+  </div>
+
+  <div class="font-sample">
+    <div class="font-label">Outfit — Digital Signage Screens</div>
+    <p style="font-size: 36pt; font-weight: 700;">Outfit Bold 36pt — Screen Headlines</p>
+    <p style="font-size: 22pt; font-weight: 600;">Outfit SemiBold 22pt — Business Names on screens</p>
+  </div>
+
+  <div class="font-sample">
+    <div class="font-label">Poppins — Marketing / Hero Only</div>
+    <p style="font-size: 30pt; font-weight: 700;">Poppins Bold — Hero Marketing Text</p>
+  </div>
+</div>
+
+<!-- Voice -->
+<div class="section">
+  <h2>Brand Voice</h2>
+  <p style="margin-bottom: 10px;">Tone: Friendly, confident, local — not corporate. We're neighbors helping neighbors.</p>
+  <div class="voice-box do">Your neighborhood deserves the spotlight.</div>
+  <div class="voice-box do">Support local. It's where the heart is.</div>
+  <div class="voice-box do">Discover what's near you.</div>
+  <div class="voice-box dont">Our platform leverages algorithmic optimization for local business outreach.</div>
+  <div class="voice-box dont">Maximize your local ROI through our data-driven discovery engine.</div>
+</div>
+
+<!-- Design Assets -->
+<div class="section page-break">
+  <h2>Design Assets</h2>
+  <p>All generated assets are located in <code>/home/team/shared/design/</code></p>
+
+  <h3>1. Digital Signage Promo Card</h3>
+  <p><strong>File:</strong> <code>promo-card-template.png</code> (1536×1024, 16:9)</p>
+  <p>Full-screen card with: business name + tagline, category tag (e.g. "COFFEE", "BARBER"), photo area, QR code placeholder, and "Featured by LocalSpotlight" badge. Designed for readability from across a room in ~5 seconds.</p>
+
+  <h3>2. Local Guide Poster</h3>
+  <p><strong>File:</strong> <code>local-guide-poster.png</code> (1024×1536, A3/letter printable)</p>
+  <p>Poster listing 6 nearby businesses with map area, category icons, and QR code. Clean layout for cafe windows/display cases.</p>
+
+  <h3>3. Social Media Templates</h3>
+  <p><strong>Instagram/Facebook Post:</strong> <code>social-media-template.png</code> (1024×1024, 1:1)</p>
+  <p><strong>Instagram Story:</strong> <code>instagram-story-template.png</code> (1024×1536, 9:16)</p>
+
+  <h3>4. Outreach One-Pager</h3>
+  <p><strong>File:</strong> <code>outreach-one-pager.png</code> (1024×1536)</p>
+  <p>Sales pitch flyer with 3 feature columns, pricing ($99/mo), and testimonial quote.</p>
+</div>
+
+<!-- Technical Specs -->
+<div class="section">
+  <h2>Technical Specs</h2>
+  <table class="specs-table">
+    <tr><th>Asset</th><th>Format</th><th>Dimensions</th><th>Usage</th></tr>
+    <tr><td>Promo Card</td><td>PNG</td><td>1920×1080 (16:9)</td><td>Digital signage screens</td></tr>
+    <tr><td>Local Guide</td><td>PNG</td><td>A3 / Letter (print)</td><td>Printed in-store displays</td></tr>
+    <tr><td>Social Post</td><td>PNG</td><td>1080×1080 (1:1)</td><td>Instagram/Facebook feed</td></tr>
+    <tr><td>Story</td><td>PNG</td><td>1080×1920 (9:16)</td><td>Instagram/TikTok stories</td></tr>
+    <tr><td>One-Pager</td><td>PNG</td><td>A4 / Letter (print)</td><td>Sales outreach / pitch</td></tr>
+    <tr><td>Logo</td><td>PNG</td><td>1536×1024</td><td>Web, print, branding</td></tr>
+  </table>
+</div>
+
+<div style="text-align: center; margin-top: 40px; color: #8C7E6E; font-size: 10pt; border-top: 1px solid #D4C9BC; padding-top: 20px;">
+  LocalSpotlight Brand Style Guide — Prepared for team use
+</div>
+
+</body>
+</html>

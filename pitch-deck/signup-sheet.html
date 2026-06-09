@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalSpotlight — Sign-Up Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F0EB;
+    padding: 20px;
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border: none !important; }
+    .no-print { display: none !important; }
+    .page { page-break-after: always; }
+  }
+
+  .page {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: #FFF9F0;
+    border-radius: 8px;
+    padding: 28px;
+    border: 1px solid #D4C9BC;
+    min-height: 297mm;
+  }
+  
+  .header { text-align: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #FF8C00; }
+  .logo { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
+  .logo-icon { width: 36px; height: 36px; background: #FF8C00; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #FFF9F0; font-size: 16px; }
+  .logo-text { font-size: 22px; font-weight: 700; color: #1A1A2E; }
+  .header h1 { font-size: 18px; font-weight: 700; margin-top: 4px; color: #1A1A2E; }
+  .header p { font-size: 12px; color: #8C7E6E; margin-top: 2px; }
+
+  .section { margin-bottom: 20px; }
+  .section-title { font-size: 13px; font-weight: 700; color: #FF8C00; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; border-bottom: 1px solid #D4C9BC; padding-bottom: 4px; }
+  
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 600; color: #4A3F35; margin-bottom: 3px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #D4C9BC; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-size: 13px; background: #FFFFFF;
+  }
+  .field textarea { min-height: 60px; resize: vertical; }
+  .field.full { grid-column: 1 / -1; }
+  .field.half { grid-column: span 1; }
+
+  .options { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+  .option { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4A3F35; }
+  .option input[type="checkbox"], .option input[type="radio"] { width: 16px; height: 16px; accent-color: #FF8C00; }
+
+  .info-box {
+    background: #1A1A2E; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .info-box p { color: #FFF9F0; font-size: 11px; }
+  .info-box .highlight { color: #FF8C00; font-weight: 700; font-size: 13px; }
+
+  .footer { text-align: center; font-size: 10px; color: #D4C9BC; margin-top: 20px; padding-top: 12px; border-top: 1px solid #D4C9BC; }
+
+  .tab-bar { display: flex; gap: 0; margin-bottom: 16px; border: 1px solid #D4C9BC; border-radius: 8px; overflow: hidden; }
+  .tab { flex: 1; padding: 10px; text-align: center; font-size: 12px; font-weight: 600; cursor: pointer; background: #F5F0EB; color: #8C7E6E; }
+  .tab.active { background: #FF8C00; color: #1A1A2E; }
+</style>
+</head>
+<body>
+
+<!-- === PAGE 1: VENUE SIGN-UP === -->
+<div class="page">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">LS</div>
+      <div class="logo-text">LocalSpotlight</div>
+    </div>
+    <h1>📺 Host a Screen — Sign-Up</h1>
+    <p>Free content for your wall. We install, manage, and update everything.</p>
+  </div>
+
+  <div class="info-box">
+    <p>🎯 <strong>It's free.</strong> We provide the hardware & content. You just host.</p>
+    <p class="highlight">Zero cost · Zero work</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📍 Venue Information</div>
+    <div class="form-grid">
+      <div class="field full"><label>Venue Name</label><input type="text" placeholder="e.g. The Laughing Goat Coffee"></div>
+      <div class="field half"><label>Contact Name</label><input type="text" placeholder="Manager/Owner name"></div>
+      <div class="field half"><label>Role/Title</label><input type="text" placeholder="e.g. Owner, GM"></div>
+      <div class="field half"><label>Phone</label><input type="tel" placeholder="(303) 555-0123"></div>
+      <div class="field half"><label>Email</label><input type="email" placeholder="you@venue.com"></div>
+      <div class="field full"><label>Address</label><input type="text" placeholder="Street, City, ZIP"></div>
+      <div class="field half"><label>Venue Type</label>
+        <select><option>Coffee Shop / Cafe</option><option>Co-working Space</option><option>Bar / Restaurant</option><option>Library</option><option>Transit Hub</option><option>Barber / Salon</option><option>Other</option></select>
+      </div>
+      <div class="field half"><label>Do you have a TV/screen on the wall?</label>
+        <select><option value="yes">✅ Yes — we have a TV</option><option value="no">❌ No — but I'd like one provided</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🤝 Interest Level</div>
+    <div class="options">
+      <label class="option"><input type="radio" name="venue-interest" value="yes"> ✅ Yes — install today!</label>
+      <label class="option"><input type="radio" name="venue-interest" value="maybe"> 🤔 Maybe — want to learn more</label>
+      <label class="option"><input type="radio" name="venue-interest" value="later"> 📅 Not now — check back in [month]</label>
+    </div>
+    <div class="field full"><label>Questions / Notes</label><textarea placeholder="Any questions, concerns, or notes about the space..."></textarea></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⭐ Refer a Local Business</div>
+    <p style="font-size:12px;color:#8C7E6E;margin-bottom:6px;">Know a local business that should be on your screen? Refer them below!</p>
+    <div class="form-grid">
+      <div class="field half"><label>Business Name</label><input type="text" placeholder="e.g. Rincon Argentino"></div>
+      <div class="field half"><label>Contact (if known)</label><input type="text" placeholder="Name or phone"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    LocalSpotlight — Discover What's Near You | hello@localspotlight.co
+  </div>
+</div>
+
+<!-- === PAGE 2: BUSINESS SIGN-UP === -->
+<div class="page" style="margin-top:20px;">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">LS</div>
+      <div class="logo-text">LocalSpotlight</div>
+    </div>
+    <h1>💡 Get Listed — Business Sign-Up</h1>
+    <p>Get discovered by people already out exploring your neighborhood.</p>
+  </div>
+
+  <div class="info-box">
+    <p>💼 <strong>Starting at $99/mo.</strong> Pilot special: First month $49!</p>
+    <p class="highlight">Screen placement + Online profile + Social feature</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🏪 Business Information</div>
+    <div class="form-grid">
+      <div class="field full"><label>Business Name</label><input type="text" placeholder="e.g. Rincon Argentino"></div>
+      <div class="field half"><label>Owner/Manager Name</label><input type="text"></div>
+      <div class="field half"><label>Category</label>
+        <select><option>Restaurant</option><option>Cafe</option><option>Retail / Boutique</option><option>Barber / Salon</option><option>Art / Gallery</option><option>Wellness / Fitness</option><option>Services</option><option>Other</option></select>
+      </div>
+      <div class="field half"><label>Phone</label><input type="tel" placeholder="(303) 555-0123"></div>
+      <div class="field half"><label>Email</label><input type="email" placeholder="owner@business.com"></div>
+      <div class="field full"><label>Address</label><input type="text" placeholder="Street, City, ZIP"></div>
+      <div class="field half"><label>Website / Instagram</label><input type="text" placeholder="@handle or url"></div>
+      <div class="field half"><label>Best time to visit</label><input type="text" placeholder="e.g. Tue-Thu afternoons"></div>
+      <div class="field full"><label>Brief description (for your promo card)</label><textarea placeholder="What makes your business special? What should people know?"></textarea></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📋 Select Your Plan</div>
+    <div class="options" style="flex-direction:column;gap:8px;">
+      <label class="option"><input type="radio" name="biz-plan" value="basic"> <strong>Spotlight — $99/mo</strong> &nbsp;1 screen + online profile + social feature 1x/mo</label>
+      <label class="option"><input type="radio" name="biz-plan" value="plus"> <strong>Spotlight Plus — $199/mo</strong> &nbsp;3 screens + Local Guide + social 2x/mo + report</label>
+      <label class="option"><input type="radio" name="biz-plan" value="premium"> <strong>Premium Campaign — $250</strong> &nbsp;One-off boost for events/sales</label>
+      <label class="option"><input type="radio" name="biz-plan" value="pilot"> 🎉 <strong>Pilot Special — $49 first month</strong> &nbsp;(limited time)</label>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🤝 Interest Level</div>
+    <div class="options">
+      <label class="option"><input type="radio" name="biz-interest" value="yes"> ✅ Yes — sign me up!</label>
+      <label class="option"><input type="radio" name="biz-interest" value="maybe"> 🤔 Tell me more</label>
+      <label class="option"><input type="radio" name="biz-interest" value="later"> 📅 Not now, check back later</label>
+    </div>
+    <div class="field full"><label>Questions / Notes</label><textarea placeholder="Any questions, concerns, or preferred venues..."></textarea></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🗓️ Preferred Hotspot Venues</div>
+    <p style="font-size:12px;color:#8C7E6E;margin-bottom:6px;">Which venues would you like your promo to appear at? (Check all that apply)</p>
+    <div class="options">
+      <label class="option"><input type="checkbox"> The Laughing Goat Coffee</label>
+      <label class="option"><input type="checkbox"> Boxcar Coffee Roasters</label>
+      <label class="option"><input type="checkbox"> Ozo Coffee</label>
+      <label class="option"><input type="checkbox"> The Bitter Bar</label>
+      <label class="option"><input type="checkbox"> Boulder Public Library</label>
+      <label class="option"><input type="checkbox"> CU Boulder Student Union</label>
+      <label class="option"><input type="checkbox"> Converge Coworking</label>
+    </div>
+  </div>
+
+  <div class="footer">
+    LocalSpotlight — Discover What's Near You | hello@localspotlight.co | Print and bring to every visit
+  </div>
+</div>
+
+<div class="no-print" style="text-align:center;margin-top:16px;color:#8C7E6E;font-size:12px;">
+  📄 Print this page (2 pages) and bring it with you to venue visits.
+</div>
+
+</body>
+</html>

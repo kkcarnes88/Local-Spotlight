@@ -1,0 +1,31 @@
+Name,Type,Category,Tier,Address,FootTraffic,ContactPhone,ContactEmail,Notes,PriorityScore
+"The Laughing Goat Coffee",Coffee Shop,Venue,Tier 1,1709 Pearl St,★★★★★,(303) 440-4628,info@thelaughinggoat.com,"Already has TVs. High dwell time. Community hub.",95
+"Ozo Coffee",Roastery/Cafe,Venue,Tier 1,900 Pearl St,★★★★★,(303) 444-0300,hello@ozocoffee.com,"Award-winning local roaster. West Pearl location.",92
+"Boxcar Coffee Roasters",Coffee Shop,Venue,Tier 1,1825 Pearl St,★★★★★,(720) 389-8770,hello@boxcarcoffeeroasters.com,"High tourist traffic. Instagrammable space.",90
+"The Bitter Bar",Cocktail Bar,Venue,Tier 1,835 Walnut St,★★★★,,,"Good for off-peak daytime placements.",80
+"Boulder Public Library - Main",Library,Venue,Tier 2,1001 Arapahoe Ave,★★★★,(303) 441-3100,ask@boulderlibrary.org,"500K+ annual visitors. Lobby space.",85
+"CU Boulder UMC",Student Union,Venue,Tier 2,1669 Euclid Ave,★★★★★,(303) 492-6350,umc@colorado.edu,"35K students daily. Multiple screens.",88
+"Boulder Junction RTD",Transit Hub,Venue,Tier 2,29th & Pearl,★★★★,,,"Major bus station. High commuter traffic.",75
+"Converge Denver - Boulder",Co-working Space,Venue,Tier 2,1543 Pearl St,★★★,,,"Remote workers needing local services.",70
+"Trident Booksellers & Cafe",Bookstore/Cafe,Venue,Tier 3,940 Pearl St,★★★★,,,"Iconic Pearl St institution. Bulletin board.",78
+"Boulder County Farmers Market",Farmers Market,Venue,Tier 3,13th & Canyon,★★★★★,,,"Seasonal. 10K+ visitors per Saturday.",82
+"Rincon Argentino",Empanada Shop,Business,Tier 1,941 Pearl St,★★★★★,,,"Extremely popular. Always has line.",95
+"Leaf Vegetarian Restaurant",Restaurant,Business,Tier 1,2010 16th St,★★★★,,,"20+ year icon. Hidden off main strip.",90
+"Common Threads",Boutique,Business,Tier 1,2700 Pearl St,★★★★,,,"Popular local clothing store.",88
+"Boulder Book Store",Bookstore,Business,Tier 1,1107 Pearl St,★★★★★,(303) 447-2074,events@boulderbookstore.com,"One of largest US indie bookstores.",92
+"Moxie",Boutique/Home,Business,Tier 1,1615 Pearl St,★★★★,,,"Great visuals for promo cards.",85
+"Jill's Restaurant & Bistro",Restaurant,Business,Tier 2,928 Pearl St,★★★★,,,"St. Julien Hotel restaurant.",78
+"Mountain Sun Pub & Brewery",Brewpub,Business,Tier 2,1535 Pearl St,★★★★★,,,"30+ year Boulder institution.",82
+"Fiona's",Gift Shop,Business,Tier 2,1647 Pearl St,★★★★,,,"Quirky gift shop. High impulse buys.",75
+"Piece Love & Chocolate",Chocolate Shop,Business,Tier 2,1601 Pearl St,★★★★,,,"Great for tourists. Walking traffic.",76
+"Art & Soul",Art Gallery,Business,Tier 2,1625 Pearl St,★★★,,,"Gallery needs foot traffic boost.",72
+"The Cured Collective",Specialty Foods,Business,Tier 3,1023 Pearl St,★★★,,,"Charcuterie and wine.",70
+"Zoe's Café & Catering",Cafe,Business,Tier 3,1355 13th St,★★★,,,"Popular with students.",68
+"Boulder Running Company",Running Gear,Business,Tier 3,1524 Pearl St,★★★★,,,"Local institution.",74
+"The Peppercorn",Kitchen/Gourmet,Business,Tier 3,1667 Pearl St,★★★★,,,"45+ year Boulder icon.",76
+"Rebecca's Herbal Apothecary",Wellness,Business,Tier 3,1930 13th St,★★★,,,"Unique business needs discovery.",65
+"Meer Images Studio",Art Gallery,Business,Tier 3,1817 Pearl St,★★★,,,"Beautiful visual content for screens.",68
+"The Golden Bough",Tattoo Studio,Business,Tier 3,1722 Pearl St,★★★★,,,"High-visibility business.",72
+"Ink! Coffee",Coffee Chain,Business,Tier 3,Multiple,★★★★,,,"Local chain with multiple locations.",70
+"Sforno Trattoria Romana",Restaurant,Business,Tier 3,1641 Pearl St,★★★,,,"Upscale Italian.",69
+"Blackbelly Market",Butcher/Deli,Business,Tier 3,1606 Conestoga St,★★★,,,"Hidden gem off main strip.",71

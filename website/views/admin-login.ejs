@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.png">
+</head>
+<body>
+  <% if (typeof error !== 'undefined' && error) { %>
+  <div style="background:rgba(239,71,111,0.1);color:var(--coral);text-align:center;padding:0.5rem;font-size:0.9rem;"><%= error %></div>
+  <% } %>
+  <div class="login-page">
+    <div class="login-box">
+      <h1>
+        <span style="display:inline-flex;align-items:center;gap:8px;">
+          <span style="width:32px;height:32px;background:var(--amber);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.9rem;font-weight:700;">LS</span>
+          Local<span style="color:var(--amber);">Spotlight</span>
+        </span>
+      </h1>
+      <p style="text-align:center;color:var(--gray);font-size:0.9rem;margin-bottom:1.5rem;">Admin Dashboard</p>
+      <form action="/admin/login" method="POST">
+        <input type="password" name="password" placeholder="Enter admin password" required>
+        <button type="submit">Log In</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

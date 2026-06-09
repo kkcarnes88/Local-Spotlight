@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.png">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/admin/dashboard" class="logo">
+        <img src="/logo.png" alt="LocalSpotlight" style="height:28px;width:auto;">
+        <span style="font-weight:400;font-size:0.85rem;color:var(--gray);margin-left:4px;">Admin</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">← View Site</a>
+        <a href="/admin/logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+    <div class="dashboard-sidebar">
+      <h2>Dashboard</h2>
+      <a href="/admin/dashboard" class="active">Overview</a>
+    </div>
+    <div class="dashboard-main">
+      <h1>Dashboard Overview</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.activeSubscribers %></div>
+          <div class="stat-label">Active Subscribers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.leads %></div>
+          <div class="stat-label">Leads (Intake)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.totalBusinesses %></div>
+          <div class="stat-label">Total Businesses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.totalVenues %></div>
+          <div class="stat-label">Hotspot Venues</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.filledSlots %> / <%= stats.totalSlots %></div>
+          <div class="stat-label">Slots Filled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.fillRate %>%</div>
+          <div class="stat-label">Fill Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><%= stats.totalPlacements %></div>
+          <div class="stat-label">Active Placements</div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.2rem;margin-bottom:1rem;color:var(--navy);">Businesses &amp; Leads</h2>
+      <table class="dash-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (businesses.length === 0) { %>
+            <tr><td colspan="5" style="text-align:center;color:var(--gray);padding:2rem;">No businesses yet.</td></tr>
+          <% } %>
+          <% businesses.forEach(function(b) { %>
+            <tr>
+              <td><a href="/business/<%= b.id %>" style="font-weight:600;color:var(--navy);"><%= b.name %></a></td>
+              <td><%= b.category || '—' %></td>
+              <td><%= b.location || '—' %></td>
+              <td><span class="status-badge <%= b.status %>"><%= b.status %></span></td>
+              <td style="font-size:0.85rem;color:var(--gray);"><%= b.created_at %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+
+      <h2 style="font-size:1.2rem;margin:2rem 0 1rem;color:var(--navy);">Hotspot Venues</h2>
+      <table class="dash-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Capacity</th>
+            <th>Filled</th>
+            <th>Screen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (venues.length === 0) { %>
+            <tr><td colspan="5" style="text-align:center;color:var(--gray);padding:2rem;">No venues yet.</td></tr>
+          <% } %>
+          <% venues.forEach(function(v) { %>
+            <tr>
+              <td><%= v.name %></td>
+              <td><%= v.type || '—' %></td>
+              <td><%= v.max_slots %></td>
+              <td><%= v.slots_filled %></td>
+              <td><%= v.has_digital_screen ? '✅' : '❌' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+
+      <h2 style="font-size:1.2rem;margin:2rem 0 1rem;color:var(--navy);">Active Placements</h2>
+      <table class="dash-table">
+        <thead>
+          <tr>
+            <th>Business</th>
+            <th>Venue</th>
+            <th>Since</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (placements.length === 0) { %>
+            <tr><td colspan="3" style="text-align:center;color:var(--gray);padding:2rem;">No active placements.</td></tr>
+          <% } %>
+          <% placements.forEach(function(p) { %>
+            <tr>
+              <td><%= p.business_name %></td>
+              <td><%= p.venue_name %></td>
+              <td style="font-size:0.85rem;color:var(--gray);"><%= p.start_date %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

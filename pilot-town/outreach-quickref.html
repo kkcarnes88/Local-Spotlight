@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalSpotlight — Outreach Quick Reference (A4)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F0EB;
+    color: #1A1A2E;
+    padding: 20px;
+  }
+  .page {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: #FFF9F0;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    min-height: 297mm;
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; padding: 20mm; }
+    .no-print { display: none; }
+  }
+
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 3px solid #FF8C00; padding-bottom: 12px; }
+  .logo { display: flex; align-items: center; gap: 8px; }
+  .logo-icon { width: 32px; height: 32px; background: #FF8C00; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #FFF9F0; font-size: 14px; }
+  .logo-text { font-size: 18px; font-weight: 700; }
+  .badge { background: #FF8C00; color: #1A1A2E; padding: 3px 12px; border-radius: 12px; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .subtitle { font-size: 12px; color: #8C7E6E; margin-bottom: 16px; }
+  
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #FF8C00; margin-bottom: 8px; margin-top: 16px; border-bottom: 1px solid #D4C9BC; padding-bottom: 4px; }
+
+  .venue-card { background: #FFFFFF; border: 1px solid #D4C9BC; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; gap: 12px; }
+  .venue-rank { width: 28px; height: 28px; background: #1A1A2E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFF9F0; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+  .venue-info { flex: 1; }
+  .venue-name { font-weight: 700; font-size: 14px; }
+  .venue-name .tag { font-size: 10px; background: #06D6A0; color: #1A1A2E; padding: 2px 8px; border-radius: 8px; margin-left: 6px; font-weight: 600; }
+  .venue-details { font-size: 11px; color: #8C7E6E; margin-top: 2px; }
+  .venue-address { font-size: 11px; color: #4A3F35; margin-top: 2px; }
+  .talking-points { margin-top: 4px; }
+  .talking-points li { font-size: 11px; color: #4A3F35; padding: 1px 0; list-style: none; }
+  .talking-points li::before { content: "•"; color: #FF8C00; margin-right: 4px; }
+  .what-to-bring { font-size: 10px; color: #8C7E6E; margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .info-box { background: #FFFFFF; border: 1px solid #D4C9BC; border-radius: 8px; padding: 10px; }
+  .info-box h3 { font-size: 11px; font-weight: 700; color: #FF8C00; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+  .info-box p, .info-box li { font-size: 11px; color: #4A3F35; }
+  .info-box ul { list-style: none; }
+  .info-box li { padding: 1px 0; }
+
+  .checklist { display: flex; gap: 8px; flex-wrap: wrap; }
+  .check-item { background: #FFFFFF; border: 1px solid #D4C9BC; border-radius: 6px; padding: 6px 10px; font-size: 10px; display: flex; align-items: center; gap: 4px; }
+
+  .footer { margin-top: 16px; text-align: center; font-size: 10px; color: #D4C9BC; border-top: 1px solid #D4C9BC; padding-top: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">LS</div>
+    <div class="logo-text">LocalSpotlight</div>
+  </div>
+  <div class="badge">Boulder Pilot — Top 5 Venues</div>
+</div>
+
+<h1>🗺️ Outreach Run Sheet</h1>
+<p class="subtitle">Visit these 5 venues first. They have screens, high traffic, and are close to each other on Pearl Street.</p>
+
+<div class="grid-2">
+  <div class="info-box">
+    <h3>🎯 What We're Asking</h3>
+    <ul>
+      <li>"Free content for your wall"</li>
+      <li>"We install + manage everything"</li>
+      <li>"Zero cost to you"</li>
+      <li>"Your customers will love it"</li>
+    </ul>
+  </div>
+  <div class="info-box">
+    <h3>🎒 What to Bring</h3>
+    <ul>
+      <li>Media player (Fire Stick or RPi)</li>
+      <li>One-pager flyer</li>
+      <li>Phone with sample video</li>
+      <li>Business cards</li>
+      <li>Signup form</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section-title">📍 Venue 1 — The Laughing Goat Coffee</div>
+<div class="venue-card">
+  <div class="venue-rank">1</div>
+  <div class="venue-info">
+    <div class="venue-name">1709 Pearl St, Boulder <span class="tag" style="background:#FF8C00;">PRIORITY</span></div>
+    <div class="venue-details">☕ Coffee Shop · 4 slots · Has screen ✅</div>
+    <ul class="talking-points">
+      <li>"Hey! We're putting local biz promos on screens around Pearl St."</li>
+      <li>"You already have a TV — we plug in a small player. That's it."</li>
+      <li>"Your regulars will love discovering what's nearby."</li>
+      <li>"We feature YOUR venue on our Local Guide map too."</li>
+    </ul>
+    <div class="what-to-bring">🎒 Media player, zip ties, venue one-pager</div>
+  </div>
+</div>
+
+<div class="section-title">📍 Venue 2 — Boxcar Coffee Roasters</div>
+<div class="venue-card">
+  <div class="venue-rank">2</div>
+  <div class="venue-info">
+    <div class="venue-name">1825 Pearl St, Boulder <span class="tag">Has screen ✅</span></div>
+    <div class="venue-details">☕ Coffee Shop · 3 slots · Has screen ✅</div>
+    <ul class="talking-points">
+      <li>"We're already at Laughing Goat — you're next."</li>
+      <li>"High tourist traffic — show them the best local spots."</li>
+      <li>"5 min install, no wires visible, zero work."</li>
+    </ul>
+    <div class="what-to-bring">🎒 Media player, one-pager</div>
+  </div>
+</div>
+
+<div class="section-title">📍 Venue 3 — Ozo Coffee</div>
+<div class="venue-card">
+  <div class="venue-rank">3</div>
+  <div class="venue-info">
+    <div class="venue-name">900 Pearl St, Boulder <span class="tag">Has screen ✅</span></div>
+    <div class="venue-details">☕ Coffee Roastery · 3 slots · Has screen ✅</div>
+    <ul class="talking-points">
+      <li>"West Pearl needs local discovery — you're the anchor."</li>
+      <li>"We handle content updates weekly."</li>
+      <li>"Your customers stay longer when there's engaging content."</li>
+    </ul>
+    <div class="what-to-bring">🎒 Media player, one-pager</div>
+  </div>
+</div>
+
+<div class="section-title">📍 Venue 4 — The Bitter Bar</div>
+<div class="venue-card">
+  <div class="venue-rank">4</div>
+  <div class="venue-info">
+    <div class="venue-name">835 Walnut St, Boulder <span class="tag">Has screen ✅</span></div>
+    <div class="venue-details">🍸 Cocktail Bar · 3 slots · Has screen ✅</div>
+    <ul class="talking-points">
+      <li>"Evening crowd sees dinner recs — drives business during your service."</li>
+      <li>"Daytime foot traffic from nearby offices."</li>
+      <li>"Cross-promotion from featured restaurants sends diners your way."</li>
+    </ul>
+    <div class="what-to-bring">🎒 One-pager, media player</div>
+  </div>
+</div>
+
+<div class="section-title">📍 Venue 5 — Boulder Public Library (Main)</div>
+<div class="venue-card">
+  <div class="venue-rank">5</div>
+  <div class="venue-info">
+    <div class="venue-name">1001 Arapahoe Ave, Boulder <span class="tag" style="background:#118AB2;">Needs screen</span></div>
+    <div class="venue-details">📚 Library · 5 slots · Needs screen or printed display</div>
+    <ul class="talking-points">
+      <li>"500K+ visitors/year — incredible reach."</li>
+      <li>"Offer: We provide a screen for the lobby + printed guide."</li>
+      <li>"Perfect community partnership — aligns with library mission."</li>
+      <li>"If they hesitate: Start with printed display in entryway."</li>
+    </ul>
+    <div class="what-to-bring">🎒 Printed one-pager, sample Local Guide poster, offer for free screen</div>
+  </div>
+</div>
+
+<div class="section-title">📋 SAVE THIS — Key Numbers</div>
+<div class="grid-2">
+  <div class="info-box">
+    <h3>📞 Reach Us</h3>
+    <p><strong>Email:</strong> hello@localspotlight.co</p>
+    <p><strong>Web:</strong> http://3000-[sandbox].domain</p>
+  </div>
+  <div class="info-box">
+    <h3>💰 Quick Pricing</h3>
+    <p>Venues: FREE (always)</p>
+    <p>Biz: $99-199/mo</p>
+    <p>Pilot special: $49 first month</p>
+  </div>
+</div>
+
+<div class="section-title">✅ Pre-Visit Checklist</div>
+<div class="checklist">
+  <span class="check-item">☐ Media player charged</span>
+  <span class="check-item">☐ One-pagers printed</span>
+  <span class="check-item">☐ Business cards</span>
+  <span class="check-item">☐ Phone charged</span>
+  <span class="check-item">☐ Street parking $</span>
+  <span class="check-item">☐ Know biz names to mention</span>
+  <span class="check-item">☐ Signup form</span>
+  <span class="check-item">☐ Zip ties / velcro</span>
+</div>
+
+<div class="footer">
+  LocalSpotlight — Discover What's Near You | hello@localspotlight.co | Print this and take it with you
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: #1A1A2E;
+      font-family: 'Inter', -apple-system, sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    #signage-container {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1A1A2E;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Overlay info bar */
+    .slide .info-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(26,26,46,0.85));
+      padding: 3rem 4rem 2.5rem;
+      color: white;
+    }
+
+    .slide .info-overlay .business-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .slide .info-overlay .tagline {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      max-width: 70%;
+    }
+
+    .slide .info-overlay .meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    .slide .spotlight-badge-overlay {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: #FF8C00;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(255,140,0,0.4);
+    }
+
+    /* QR code corner */
+    .slide .qr-overlay {
+      position: absolute;
+      bottom: 6rem;
+      right: 2.5rem;
+      text-align: center;
+      color: white;
+    }
+
+    .slide .qr-overlay .qr-box {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1A1A2E;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .slide .qr-overlay .qr-label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    /* Venue branding bar at top */
+    .venue-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(26,26,46,0.6);
+      backdrop-filter: blur(8px);
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-size: 0.85rem;
+    }
+
+    .venue-bar .brand {
+      font-weight: 700;
+      color: #FF8C00;
+    }
+
+    .venue-bar .status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .venue-bar .status .dot {
+      width: 8px;
+      height: 8px;
+      background: #06D6A0;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Centered placeholder when no playlist */
+    .empty-state {
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+
+    .empty-state h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .empty-state p { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="venue-bar">
+    <div class="brand">LocalSpotlight</div>
+    <div class="status">
+      <span class="dot"></span>
+      <span><%= venue.name %></span>
+      <span style="opacity:0.5;margin-left:0.5rem;" id="slide-counter">—</span>
+    </div>
+  </div>
+
+  <div id="signage-container">
+    <div class="empty-state" id="loading-state">
+      <h2>Loading Playlist…</h2>
+      <p>Connecting to <%= venue.name %></p>
+    </div>
+  </div>
+
+  <script>
+    const venueId = '<%= venue_id %>';
+    let playlist = [];
+    let currentIndex = 0;
+    let interval = 12; // seconds
+    let timer = null;
+
+    async function fetchPlaylist() {
+      try {
+        const resp = await fetch(`/api/playlist/${venueId}`);
+        const data = await resp.json();
+        playlist = data.playlist || [];
+        interval = data.interval_seconds || 12;
+        
+        document.getElementById('loading-state').style.display = 'none';
+        
+        if (playlist.length === 0) {
+          showEmpty();
+          return;
+        }
+        
+        renderSlides();
+        showSlide(0);
+        startTimer();
+      } catch (e) {
+        document.getElementById('loading-state').innerHTML = 
+          '<h2>⚠️ Connection Error</h2><p>Could not load playlist. Check the venue ID.</p>';
+      }
+    }
+
+    function showEmpty() {
+      const container = document.getElementById('signage-container');
+      container.innerHTML = `
+        <div class="empty-state">
+          <h2>✨ No Businesses Yet</h2>
+          <p>This venue has no active placements. Add businesses to the playlist!</p>
+        </div>
+      `;
+    }
+
+    function renderSlides() {
+      const container = document.getElementById('signage-container');
+      
+      playlist.forEach((item, i) => {
+        const slide = document.createElement('div');
+        slide.className = `slide${i === 0 ? ' active' : ''}`;
+        slide.dataset.index = i;
+        
+        slide.innerHTML = `
+          <img src="${item.photo_url}" alt="${item.business_name}" onerror="this.style.display='none'">
+          <div class="spotlight-badge-overlay">✦ Featured</div>
+          <div class="info-overlay">
+            <div class="business-name">${item.business_name}</div>
+            <div class="tagline">${item.tagline}</div>
+            <div class="meta">
+              <span>📍 ${item.location || 'Local Business'}</span>
+              ${item.hours ? `<span>🕐 ${item.hours}</span>` : ''}
+              <span>🏷 ${item.category}</span>
+            </div>
+          </div>
+          <div class="qr-overlay">
+            <div class="qr-box">SCAN ME<br>→</div>
+            <div class="qr-label">Get a Coupon</div>
+          </div>
+        `;
+        
+        container.appendChild(slide);
+      });
+      
+      document.getElementById('slide-counter').textContent = `1 of ${playlist.length}`;
+    }
+
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      
+      const total = slides.length;
+      const displayNum = total > 0 ? index + 1 : 0;
+      document.getElementById('slide-counter').textContent = `${displayNum} of ${total}`;
+      currentIndex = index;
+    }
+
+    function nextSlide() {
+      if (playlist.length === 0) return;
+      const next = (currentIndex + 1) % playlist.length;
+      showSlide(next);
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(nextSlide, interval * 1000);
+    }
+
+    // Initialize
+    fetchPlaylist();
+  </script>
+</body>
+</html>

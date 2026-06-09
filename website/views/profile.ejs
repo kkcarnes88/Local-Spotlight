@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.png">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">
+        <img src="/logo.png" alt="LocalSpotlight" style="height:32px;width:auto;">
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/businesses" class="active">Directory</a>
+        <a href="/venues">For Venues</a>
+        <a href="/#intake-form" class="cta-btn">Get Listed</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Header -->
+  <section class="profile-header">
+    <div class="container">
+      <div class="profile-avatar"><%= business.name.charAt(0).toUpperCase() %></div>
+      <div class="profile-details">
+        <div class="category">
+          <span class="spotlight-badge">✦ Featured</span>
+          &ensp;<%= business.category || 'Local Business' %>
+        </div>
+        <h1><%= business.name %></h1>
+        <% if (business.description) { %>
+          <p><%= business.description %></p>
+        <% } %>
+        <div class="meta">
+          <% if (business.location) { %>
+            <span>📍 <%= business.location %></span>
+          <% } %>
+          <% if (business.address) { %>
+            <span>🏠 <%= business.address %></span>
+          <% } %>
+          <% if (business.hours) { %>
+            <span>🕐 <%= business.hours %></span>
+          <% } %>
+        </div>
+        <div class="meta">
+          <% if (business.phone) { %>
+            <span>📞 <%= business.phone %></span>
+          <% } %>
+          <% if (business.website) { %>
+            <span>🌐 <a href="<%= business.website %>" style="color:white;text-decoration:underline;" target="_blank"><%= business.website %></a></span>
+          <% } %>
+          <% if (business.email) { %>
+            <span>✉️ <%= business.email %></span>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Content -->
+  <section class="profile-content bg-dots">
+    <div class="container">
+      <div style="display:grid;grid-template-columns: 1fr 1fr;gap:2rem;">
+        <div>
+          <h2 class="section-title" style="font-size:1.3rem;">Featured In</h2>
+          <% if (placements.length === 0) { %>
+            <p style="color:var(--gray);">This business is not yet featured at any hotspots.</p>
+          <% } else { %>
+            <div class="hotspot-tags">
+              <% placements.forEach(function(p) { %>
+                <div class="hotspot-tag">📍 <%= p.venue_name %><% if (p.venue_type) { %> <span style="color:var(--gray);font-size:0.8rem;">(<%= p.venue_type %>)</span><% } %></div>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+
+        <div>
+          <h2 class="section-title" style="font-size:1.3rem;">Get a Coupon</h2>
+          <div style="background:white;border:2px dashed var(--border);border-radius:12px;padding:2rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📱</div>
+            <p style="font-size:0.9rem;color:var(--gray);margin-bottom:0.5rem;">Scan this QR code at the business to get an exclusive offer.</p>
+            <div style="display:inline-block;background:white;border:1px solid var(--border);border-radius:8px;padding:0.8rem;">
+              <div style="width:120px;height:120px;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:0.8rem;">
+                QR Code<br>
+                (Coming Soon)
+              </div>
+            </div>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--gray);">Print this code and show it in-store.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">LS</div>
+        Local<span>Spotlight</span>
+      </div>
+      <p>Discover What's Near You.</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.6;">Helping local businesses shine in their communities.</p>
+    </div>
+  </footer>
+</body>
+</html>

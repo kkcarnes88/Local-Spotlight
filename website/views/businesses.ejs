@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.png">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">
+        <img src="/logo.png" alt="LocalSpotlight" style="height:32px;width:auto;">
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/businesses" class="active">Directory</a>
+        <a href="/venues">For Venues</a>
+        <a href="/#intake-form" class="cta-btn">Get Listed</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section bg-dots">
+    <div class="container">
+      <h2 class="section-title">Discover <span class="highlight">Local Businesses</span></h2>
+      <p class="section-subtitle">Browse businesses featured on LocalSpotlight screens in your area.</p>
+      
+      <% if (businesses.length === 0) { %>
+        <div style="text-align:center;padding:3rem 0;color:var(--gray);">
+          <p style="font-size:1.2rem;">No businesses listed yet.</p>
+          <p>Be the first! <a href="/#intake-form" style="color:var(--primary);font-weight:600;">Get your business listed →</a></p>
+        </div>
+      <% } else { %>
+        <div class="biz-grid">
+          <% businesses.forEach(function(biz) { %>
+            <div class="biz-card">
+              <div class="biz-photo">
+                <%= biz.name.charAt(0).toUpperCase() %>
+              </div>
+              <div class="biz-info">
+                <div class="category"><%= biz.category || 'Local Business' %></div>
+                <h3><%= biz.name %></h3>
+                <div class="location"><%= biz.location || biz.address || '' %></div>
+                <a href="/business/<%= biz.id %>" class="biz-link">View Profile →</a>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">LS</div>
+        Local<span>Spotlight</span>
+      </div>
+      <p>Discover What's Near You.</p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;opacity:0.6;">Helping local businesses shine in their communities.</p>
+    </div>
+  </footer>
+</body>
+</html>

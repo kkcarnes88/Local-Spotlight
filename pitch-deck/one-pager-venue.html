@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalSpotlight — Host a Screen, Be a Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #FFF9F0;
+    color: #1A1A2E;
+    padding: 40px;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #FFF9F0;
+    border-radius: 20px;
+    padding: 48px;
+    box-shadow: 0 4px 24px rgba(26,26,46,0.08);
+    border: 1px solid #D4C9BC;
+  }
+  .header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .logo-icon {
+    width: 48px; height: 48px; background: #FF8C00;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #FFF9F0; font-size: 22px;
+  }
+  .logo-text { font-size: 26px; font-weight: 700; color: #1A1A2E; letter-spacing: -0.5px; }
+  .tagline { color: #FF8C00; font-weight: 600; font-size: 14px; letter-spacing: 0.3px; text-transform: uppercase; }
+  
+  .badge {
+    display: inline-block; background: #FF8C00; color: #FFF9F0;
+    padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;
+  }
+  h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; color: #1A1A2E; }
+  h2 { font-size: 22px; font-weight: 600; margin-bottom: 16px; color: #1A1A2E; }
+  h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; color: #4A3F35; }
+  .intro { font-size: 17px; color: #4A3F35; line-height: 1.6; margin-bottom: 32px; max-width: 700px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .card {
+    background: #FFFFFF; border-radius: 16px; padding: 24px;
+    border: 1px solid #D4C9BC;
+  }
+  .card h3 { color: #FF8C00; font-size: 15px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+  .card p, .card li { font-size: 15px; line-height: 1.6; color: #4A3F35; }
+  .card ul { list-style: none; padding: 0; }
+  .card li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .card li::before { content: "✓"; color: #06D6A0; position: absolute; left: 0; font-weight: 700; }
+
+  .how-it-works { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+  .step {
+    flex: 1; min-width: 180px; background: #FFFFFF; border-radius: 16px;
+    padding: 20px; border: 1px solid #D4C9BC; text-align: center;
+  }
+  .step-num { width: 32px; height: 32px; background: #1A1A2E; color: #FFF9F0;
+    border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .step h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: #1A1A2E; }
+  .step p { font-size: 13px; color: #8C7E6E; line-height: 1.5; }
+
+  .cta-box {
+    background: #1A1A2E; border-radius: 16px; padding: 32px; text-align: center;
+    margin-bottom: 24px;
+  }
+  .cta-box h2 { color: #FFF9F0; margin-bottom: 8px; }
+  .cta-box p { color: #D4C9BC; font-size: 15px; margin-bottom: 20px; }
+  .cta-btn {
+    display: inline-block; background: #FF8C00; color: #FFF9F0;
+    padding: 14px 40px; border-radius: 40px; font-weight: 600; font-size: 16px;
+    text-decoration: none;
+  }
+  .cta-btn:hover { background: #E67E00; }
+
+  .footer { text-align: center; color: #8C7E6E; font-size: 13px; margin-top: 16px; }
+  .highlight { color: #FF8C00; font-weight: 600; }
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: 18px; font-weight: 700; color: #1A1A2E; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #FF8C00; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo-icon">LS</div>
+    <div>
+      <div class="logo-text">LocalSpotlight</div>
+      <div class="tagline">Discover What's Near You</div>
+    </div>
+  </div>
+
+  <div class="badge">📺 For Hotspot Venues</div>
+  <h1>Turn Your Wall Into a Community Hub</h1>
+  <p class="intro">
+    You already have the foot traffic. We bring the content — a rotating digital spotlight 
+    for the best local businesses around you. <strong>Free for you to host, valuable for your 
+    community, and zero effort required.</strong>
+  </p>
+
+  <div class="section">
+    <h2 class="section-title">What You Get</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>✨ Free Content for Your Space</h3>
+        <ul>
+          <li>A professionally designed digital screen cycling through beautiful local biz promos</li>
+          <li>Fresh content updated weekly — your space always feels current</li>
+          <li>No work on your end — we install, manage, and update everything</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🏪 You're the Neighborhood Hub</h3>
+        <ul>
+          <li>Position your venue as a community anchor — the place that supports local</li>
+          <li>Featured businesses will send their customers your way to see their promo</li>
+          <li>Cross-promotion from our social media channels tagging your venue</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📈 More Dwell Time, More Sales</h3>
+        <ul>
+          <li>Engaging content keeps eyes on your wall while customers wait</li>
+          <li>Customers discover nearby spots — and come back to your venue more often</li>
+          <li>You're listed on our "Where to Find Us" Local Guide map</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🔧 We Handle Everything</h3>
+        <ul>
+          <li>We provide the hardware (media player + screen if needed)</li>
+          <li>We install, maintain, and update the content</li>
+          <li>Zero cost to you — we're your partners, not your vendors</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">How It Works</h2>
+    <div class="how-it-works">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>We Install</h4>
+        <p>We set up a small media player on your existing TV, or provide a screen. Takes 15 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Content Goes Live</h4>
+        <p>Beautiful 15-second promos from 6-10 nearby businesses cycle on your screen.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Community Loves It</h4>
+        <p>Customers discover new local gems. Businesses send their fans to see their spot on your wall.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>We Keep It Fresh</h4>
+        <p>Weekly content updates, monthly posters, and we handle every detail. You just keep being awesome.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h2>Ready to become a local landmark?</h2>
+    <p>Join the LocalSpotlight network and put your venue on the map — literally.</p>
+    <div class="cta-btn">→ Let's Talk: hello@localspotlight.co</div>
+  </div>
+
+  <div class="footer">
+    LocalSpotlight &mdash; Small but mighty. Built for the neighborhood.
+  </div>
+
+</div>
+</body>
+</html>

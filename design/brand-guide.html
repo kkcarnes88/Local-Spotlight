@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalSpotlight — Brand Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #FFF9F0;
+      color: #1A1A2E;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 40px 24px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* Header */
+    .brand-header {
+      text-align: center;
+      padding: 60px 0 40px;
+      border-bottom: 3px solid #FF8C00;
+      margin-bottom: 60px;
+    }
+    .brand-header h1 {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .brand-header h1 span { color: #FF8C00; }
+    .brand-header p {
+      font-size: 20px;
+      color: #8C7E6E;
+      margin-top: 12px;
+    }
+
+    /* Section styles */
+    .section {
+      margin-bottom: 60px;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #D4C9BC;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title .tag {
+      font-size: 12px;
+      font-weight: 600;
+      background: #1A1A2E;
+      color: #FFF9F0;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+
+    /* Color swatches */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .color-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .color-swatch {
+      height: 100px;
+    }
+    .color-info {
+      background: #fff;
+      padding: 12px 16px;
+    }
+    .color-name { font-weight: 600; font-size: 14px; }
+    .color-hex { font-family: monospace; color: #8C7E6E; font-size: 13px; margin-top: 4px; }
+
+    /* Typography samples */
+    .font-sample {
+      margin-bottom: 32px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .font-sample .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8C7E6E;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .font-inter { font-family: 'Inter', sans-serif; }
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    .font-outfit { font-family: 'Outfit', sans-serif; }
+
+    /* Logo display */
+    .logo-display {
+      background: #F5F0EB;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      align-items: center;
+    }
+    .logo-item {
+      text-align: center;
+    }
+    .logo-item .label {
+      font-size: 12px;
+      color: #8C7E6E;
+      margin-top: 8px;
+    }
+    .logo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .logo-icon-placeholder {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #FF8C00, #FFB347);
+      border-radius: 12px;
+      position: relative;
+    }
+    .logo-icon-placeholder::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      background: #1A1A2E;
+      border-radius: 50% 50% 50% 0;
+      transform: translateX(-50%) rotate(-45deg);
+      bottom: 8px;
+    }
+    .logo-wordmark {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .logo-wordmark .amber { color: #FF8C00; }
+
+    /* Assets grid */
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .asset-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .asset-card img {
+      width: 100%;
+      display: block;
+    }
+    .asset-card .caption {
+      padding: 12px 16px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FF8C00;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    .voice-box {
+      background: #fff;
+      border-left: 4px solid #FF8C00;
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 12px;
+    }
+    .voice-box.do { border-left-color: #06D6A0; }
+    .voice-box.dont { border-left-color: #EF476F; }
+    .voice-box.do::before { content: "✓ DO: "; font-weight: 700; color: #06D6A0; }
+    .voice-box.dont::before { content: "✗ DON'T: "; font-weight: 700; color: #EF476F; }
+
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #8C7E6E;
+      font-size: 14px;
+      border-top: 1px solid #D4C9BC;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-header">
+      <div class="logo-placeholder" style="margin-bottom: 20px;">
+        <div class="logo-icon-placeholder"></div>
+        <span class="logo-wordmark"><span class="amber">Local</span>Spotlight</span>
+      </div>
+      <h1>Brand <span>Identity</span> Guide</h1>
+      <p>Design system &amp; visual assets for LocalSpotlight</p>
+    </div>
+
+    <!-- Logo Section -->
+    <div class="section">
+      <h2 class="section-title">Logo <span class="tag">assets</span></h2>
+      <div class="logo-display">
+        <div class="logo-row">
+          <div class="logo-item">
+            <img src="localspotlight-logo.png" alt="LocalSpotlight Logo" style="max-height: 100px; border-radius: 8px;">
+            <div class="label">Full Logo (Icon + Wordmark)</div>
+          </div>
+          <div class="logo-item">
+            <img src="logo-icon-only.png" alt="LocalSpotlight Icon" style="max-height: 100px; border-radius: 8px;">
+            <div class="label">Icon Only (Favicon / App Icon)</div>
+          </div>
+          <div class="logo-item">
+            <div class="logo-placeholder">
+              <span class="logo-wordmark" style="font-size: 28px;"><span class="amber">Local</span>Spotlight</span>
+            </div>
+            <div class="label">Wordmark Only</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <div class="section">
+      <h2 class="section-title">Color Palette</h2>
+      <h3 style="font-size: 18px; margin-bottom: 16px; color: #4A3F35;">Primary</h3>
+      <div class="color-grid" style="margin-bottom: 28px;">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #FF8C00;"></div>
+          <div class="color-info"><div class="color-name">Spotlight Amber</div><div class="color-hex">#FF8C00</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #1A1A2E;"></div>
+          <div class="color-info"><div class="color-name">Midnight Navy</div><div class="color-hex">#1A1A2E</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #FFF9F0;"></div>
+          <div class="color-info"><div class="color-name">Warm White</div><div class="color-hex">#FFF9F0</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 18px; margin-bottom: 16px; color: #4A3F35;">Secondary</h3>
+      <div class="color-grid" style="margin-bottom: 28px;">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #06D6A0;"></div>
+          <div class="color-info"><div class="color-name">Fresh Mint</div><div class="color-hex">#06D6A0</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #118AB2;"></div>
+          <div class="color-info"><div class="color-name">Sky Blue</div><div class="color-hex">#118AB2</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #EF476F;"></div>
+          <div class="color-info"><div class="color-name">Soft Coral</div><div class="color-hex">#EF476F</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 18px; margin-bottom: 16px; color: #4A3F35;">Neutrals</h3>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #F5F0EB;"></div>
+          <div class="color-info"><div class="color-name">Warm Gray 100</div><div class="color-hex">#F5F0EB</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #D4C9BC;"></div>
+          <div class="color-info"><div class="color-name">Warm Gray 300</div><div class="color-hex">#D4C9BC</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #8C7E6E;"></div>
+          <div class="color-info"><div class="color-name">Warm Gray 500</div><div class="color-hex">#8C7E6E</div></div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #4A3F35;"></div>
+          <div class="color-info"><div class="color-name">Warm Gray 700</div><div class="color-hex">#4A3F35</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div class="section">
+      <h2 class="section-title">Typography</h2>
+      <div class="font-sample font-inter">
+        <div class="label">Inter — Primary (Web &amp; Print)</div>
+        <p style="font-size: 36px; font-weight: 700;">Inter Bold 36px — Headlines</p>
+        <p style="font-size: 24px; font-weight: 600;">Inter SemiBold 24px — Subheadings</p>
+        <p style="font-size: 16px; font-weight: 400;">Inter Regular 16px — Body text. The quick brown fox jumps over the lazy dog.</p>
+        <p style="font-size: 14px; font-weight: 400; color: #8C7E6E;">Inter Regular 14px — Small / muted text.</p>
+      </div>
+      <div class="font-sample font-outfit">
+        <div class="label">Outfit — Digital Signage Screens</div>
+        <p style="font-size: 48px; font-weight: 700;">Outfit Bold 48px — Screen Headlines</p>
+        <p style="font-size: 28px; font-weight: 600;">Outfit SemiBold 28px — Business Names</p>
+        <p style="font-size: 18px; font-weight: 400;">Outfit Regular 18px — Info text for digital displays</p>
+      </div>
+      <div class="font-sample font-poppins">
+        <div class="label">Poppins — Marketing / Hero Only</div>
+        <p style="font-size: 42px; font-weight: 700;">Poppins Bold — Hero Marketing Text</p>
+      </div>
+    </div>
+
+    <!-- Voice -->
+    <div class="section">
+      <h2 class="section-title">Brand Voice</h2>
+      <div class="voice-box do">Your neighborhood deserves the spotlight.</div>
+      <div class="voice-box do">Support local. It's where the heart is.</div>
+      <div class="voice-box do">Discover what's near you.</div>
+      <div class="voice-box dont">Our platform leverages algorithmic optimization for local business outreach.</div>
+      <div class="voice-box dont">Maximize your local ROI through our data-driven discovery engine.</div>
+    </div>
+
+    <!-- Design Assets -->
+    <div class="section">
+      <h2 class="section-title">Design Assets <span class="tag">generated</span></h2>
+      <div class="assets-grid">
+        <div class="asset-card">
+          <img src="promo-card-template.png" alt="Promo Card Template" style="aspect-ratio: 16/9; object-fit: cover;">
+          <div class="caption">📺 Digital Signage Promo Card (16:9)</div>
+        </div>
+        <div class="asset-card">
+          <img src="local-guide-poster.png" alt="Local Guide Poster" style="aspect-ratio: 2/3; object-fit: cover;">
+          <div class="caption">🗺️ Local Guide Poster / Map</div>
+        </div>
+        <div class="asset-card">
+          <img src="social-media-template.png" alt="Social Media Template" style="aspect-ratio: 1/1; object-fit: cover;">
+          <div class="caption">📱 Instagram / Facebook Post (1:1)</div>
+        </div>
+        <div class="asset-card">
+          <img src="instagram-story-template.png" alt="Instagram Story Template" style="aspect-ratio: 2/3; object-fit: cover;">
+          <div class="caption">📲 Instagram Story (9:16)</div>
+        </div>
+        <div class="asset-card">
+          <img src="outreach-one-pager.png" alt="Outreach One-Pager" style="aspect-ratio: 2/3; object-fit: cover;">
+          <div class="caption">📄 Outreach One-Pager / Pitch Flyer</div>
+        </div>
+        <div class="asset-card">
+          <img src="localspotlight-logo.png" alt="LocalSpotlight Logo" style="aspect-ratio: 3/2; object-fit: contain; background: #F5F0EB;">
+          <div class="caption">⭐ Full Logo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs -->
+    <div class="section">
+      <h2 class="section-title">Technical Specs</h2>
+      <div style="background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr style="border-bottom: 1px solid #D4C9BC;">
+            <td style="padding: 10px 8px; font-weight: 600;">Asset</td>
+            <td style="padding: 10px 8px; font-weight: 600;">Format</td>
+            <td style="padding: 10px 8px; font-weight: 600;">Dimensions</td>
+            <td style="padding: 10px 8px; font-weight: 600;">Usage</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F5F0EB;">
+            <td style="padding: 10px 8px;">Promo Card</td>
+            <td style="padding: 10px 8px;">PNG</td>
+            <td style="padding: 10px 8px;">1920×1080 (16:9)</td>
+            <td style="padding: 10px 8px;">Digital signage screens</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F5F0EB;">
+            <td style="padding: 10px 8px;">Local Guide</td>
+            <td style="padding: 10px 8px;">PNG</td>
+            <td style="padding: 10px 8px;">A3 / Letter</td>
+            <td style="padding: 10px 8px;">Printed in-store displays</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F5F0EB;">
+            <td style="padding: 10px 8px;">Social Post</td>
+            <td style="padding: 10px 8px;">PNG</td>
+            <td style="padding: 10px 8px;">1080×1080 (1:1)</td>
+            <td style="padding: 10px 8px;">Instagram/Facebook feed</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F5F0EB;">
+            <td style="padding: 10px 8px;">Story</td>
+            <td style="padding: 10px 8px;">PNG</td>
+            <td style="padding: 10px 8px;">1080×1920 (9:16)</td>
+            <td style="padding: 10px 8px;">Instagram/TikTok stories</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F5F0EB;">
+            <td style="padding: 10px 8px;">One-Pager</td>
+            <td style="padding: 10px 8px;">PNG</td>
+            <td style="padding: 10px 8px;">A4 / Letter</td>
+            <td style="padding: 10px 8px;">Sales outreach / pitch</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 8px;">Logo</td>
+            <td style="padding: 10px 8px;">PNG</td>
+            <td style="padding: 10px 8px;">1536×1024</td>
+            <td style="padding: 10px 8px;">Web, print, branding</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      LocalSpotlight Brand Identity Guide &mdash; Generated for team use
+    </div>
+  </div>
+</body>
+</html>
